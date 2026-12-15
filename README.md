@@ -82,6 +82,9 @@ Day N unlocks at local midnight on `START_DATE + (N - 1)`, set in
 `src/config.ts` (`START_DATE = "2026-12-13"`). Doors are locked by date
 everywhere, including on the dev server. To test early:
 
+- **Test mode**, at the top of the home page, opens every door in that browser
+  until you switch it off. Set `SHOW_TEST_MODE` in `src/config.ts` to `false`
+  to hide it before your countdown starts, so nobody can peek.
 - `?preview=all` opens every door, just for that visit:
   http://localhost:5173/?preview=all
 - `?date=2026-12-20` pretends today is that date:

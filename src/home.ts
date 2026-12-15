@@ -1,12 +1,13 @@
 import content from './data/content.json';
 import house from './data/house.json';
-import { isUnlocked, sleepsUntil, unlockTime } from './config';
+import { isTestMode, isUnlocked, setTestMode, SHOW_TEST_MODE, sleepsUntil, unlockTime } from './config';
 import { createPixelHouse } from './lib/pixelHouse';
 import { pixelArt } from './engine/sprites';
 import { pixelCanvas } from './lib/pixel';
 // import { emptyLights, type LightsState } from './lib/lights';
 import { h, svg } from './lib/dom';
 import { startSnow } from './lib/snow';
+import { setLabel } from './lib/icons';
 import { sfx } from './lib/sound';
 import { isOpened, load, KEYS } from './lib/storage';
 import { soundToggle, toast } from './lib/ui';
@@ -62,6 +63,21 @@ export function mountHome(root: HTMLElement): () => void {
   const sound = soundToggle();
   const view = createPixelHouse('home-house');
 
+  // For testing: opens every door, whatever the date.
+  const testBtn = h('button', { class: 'btn tool', type: 'button' });
+  const paintTestBtn = () => {
+    setLabel(testBtn, isTestMode() ? 'unlock' : 'lock', 'Test mode');
+    testBtn.setAttribute('aria-pressed', String(isTestMode()));
+    testBtn.title = isTestMode() ? 'Every day is open. Click to open days by date again.' : 'Open every day, for testing';
+  };
+  testBtn.addEventListener('click', () => {
+    setTestMode(!isTestMode());
+    sfx.click();
+    paintTestBtn();
+    drawDoors();
+  });
+  paintTestBtn();
+
   // Persisted creations from earlier days.
   // Hung lights are hidden here for now (too thick at this pixel size).
   // view.setLights(load<LightsState>(KEYS.lights, emptyLights()));
@@ -85,7 +101,7 @@ export function mountHome(root: HTMLElement): () => void {
       moon(),
       h('header', { class: 'home-bar' }, [
         h('div', {}, [h('h1', { text: content.home.title })]),
-        h('div', { class: 'shell-tools' }, [sound.el]),
+        h('div', { class: 'shell-tools' }, SHOW_TEST_MODE ? [testBtn, sound.el] : [sound.el]),
       ]),
       h('div', { class: 'home-stage' }, [view.el]),
       snowCanvas,

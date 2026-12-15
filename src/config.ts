@@ -1,3 +1,5 @@
+import { load, save } from './lib/storage';
+
 // Day N unlocks at local midnight on START_DATE + (N - 1).
 // Day 1 = Dec 13, Day 12 = Dec 24 (Christmas Eve), like an advent calendar.
 export const START_DATE = '2026-12-13';
@@ -13,6 +15,23 @@ export const UNLOCK_ALL = false;
 
 /** `?preview=all` unlocks every day (just for that visit). */
 export const PREVIEW_ALL = UNLOCK_ALL || params.get('preview') === 'all';
+
+/**
+ * Shows the "Test mode" switch on the home page, for testing every game.
+ * Set to false before your countdown starts, so nobody can peek!
+ */
+export const SHOW_TEST_MODE = true;
+
+const TEST_MODE_KEY = 'testMode';
+let testMode = PREVIEW_ALL || (SHOW_TEST_MODE && load<boolean>(TEST_MODE_KEY, false));
+
+export const isTestMode = (): boolean => testMode;
+
+/** Opens every door, or goes back to opening them by date. Remembered in this browser. */
+export function setTestMode(on: boolean): void {
+  testMode = on;
+  save(TEST_MODE_KEY, on);
+}
 
 /** `?date=2026-12-20` pretends today is that date (keeping the real time of day). */
 const DATE_OVERRIDE = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') ?? '') ? params.get('date') : null;
@@ -36,7 +55,7 @@ export function unlockTime(day: number): Date {
 }
 
 export function isUnlocked(day: number): boolean {
-  return PREVIEW_ALL || now().getTime() >= unlockTime(day).getTime();
+  return testMode || now().getTime() >= unlockTime(day).getTime();
 }
 
 /** Number of "sleeps" (midnights) until a day unlocks. 0 when already open. */
