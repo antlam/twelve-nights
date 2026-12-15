@@ -8,6 +8,9 @@ together on a desktop browser at least 1280px wide.
 The names, house, photos and card drawings in this repo are all made-up
 samples. Swap in your own: see [Make it yours](#make-it-yours).
 
+Try it: https://antlam.github.io/twelve-nights/ (press **Test mode** to open
+every day)
+
 ## The twelve nights
 
 | Day | Date | Title | What it is | Folder |
@@ -199,6 +202,10 @@ All positions are in the house picture's own pixels (1600×1000):
 
 ## Deploy
 
-It's a static site: run `npm run build` (Node 24 works) and serve `dist/`
-from the root of any static host, such as Cloudflare Pages, Netlify or
-Vercel.
+Every push to `main` builds and deploys to GitHub Pages
+(`.github/workflows/deploy.yml`). In your own copy, turn it on once under
+**Settings > Pages > Source: GitHub Actions**. A GitHub Pages site is public,
+so use a host with a sign-in if you add photos.
+
+It's a static site, so any other host works too: run `npm run build` (Node 24
+works) and serve `dist/`.
