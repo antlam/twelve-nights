@@ -5,7 +5,7 @@ Dec 13 to Dec 24 (Christmas Eve). You click a door on a drawing of a
 house to open that night's game. It's made to be played
 together on a desktop browser at least 1280px wide.
 
-The names, house, photos and card drawings in this repo are all made-up
+The names, house, photos and card drawings in this repo are all
 samples. Swap in your own: see [Make it yours](#make-it-yours).
 
 Try it: https://antlam.github.io/twelve-nights/ (press **Test mode** to open
@@ -42,7 +42,7 @@ and isn't on any day.
 4. **Card drawings** (Day 12): replace `public/assets/day12-card-*.svg`, and
    the card words in `content.json`.
 5. **House**: replace `public/assets/house.svg` and move things in
-   `src/data/house.json` to match. The roof lights and the porch tinsel are
+   `src/data/house.json` to match. The roof lights and the balcony tinsel are
    `ROOF` and `RAIL` in `src/lib/pixelHouse.ts`.
 6. **Elves**: skin and hair are `SKINS`, `HAIR` and `LONG_HAIR` in
    `src/days/day06/elf.ts`.

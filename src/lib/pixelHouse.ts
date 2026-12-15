@@ -12,10 +12,10 @@ const LH = HOUSE_H / HOUSE_PX;
 const BULBS = ['#e2513b', '#f5d27a', '#a8d394', '#f7c3b8', '#fff4dc', '#eaa45c'];
 const SPACING = 38;
 // The string of lights along the roof edge, in art pixels: it hangs from
-// hooks just under the dark eave beam (row 44, x 23–124) and dips between them.
-const ROOF = { x0: 25, x1: 123, y: 45, hook: 11, sag: 2, perSwag: 3 };
-// Green tinsel over the porch roof, in art pixels: up one side and down the other.
-const RAIL: [number, number][] = [[68, 70], [79, 62], [90, 70]];
+// hooks just under the top frame (row 7, x 47–123) and dips between them.
+const ROOF = { x0: 49, x1: 121, y: 8, hook: 11, sag: 2, perSwag: 3 };
+// Green tinsel along the top balcony's rail, in art pixels.
+const RAIL: [number, number][] = [[49, 23], [121, 23]];
 const TINSEL = ['#3f7a4a', '#5e9a5a', '#8cc47e'];
 
 export interface PixelHouse {
@@ -99,7 +99,7 @@ export function createPixelHouse(className = ''): PixelHouse {
     drawLights();
   }
 
-  /** Fuzzy green tinsel on the porch roof: fixed strands, a few tips that glint. */
+  /** Fuzzy green tinsel on the balcony rail: fixed strands, a few tips that glint. */
   function drawTinsel() {
     // A well-mixed hash, so the strands look scattered rather than patterned.
     const rand = (x: number, y: number, salt: number) => {
