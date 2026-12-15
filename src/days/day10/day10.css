@@ -1,0 +1,70 @@
+/* Day 11: a scrapbook page of polaroids. */
+.scrapbook {
+  position: relative; width: 100%; height: 100%;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 26px 30px 22px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 39px, #2b221812 39px 40px),
+    var(--grain), var(--paper);
+  box-shadow: inset 0 0 0 6px #d8c7a2, inset 0 0 60px #b89a6a40;
+}
+.group { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.group-title {
+  margin: 0; display: flex; align-items: center; gap: 10px;
+  font-family: var(--pixel); font-size: 18px; line-height: 1.4; color: var(--berry);
+}
+.group-star { display: inline-flex; color: #2b221826; }
+.group-star .px-icon { width: 24px; height: 24px; }
+.group-star.on { color: var(--butter); filter: drop-shadow(2px 2px 0 var(--ink)); }
+.pile { position: relative; width: 360px; height: 470px; margin-top: 14px; }
+.group-caption { margin: 0; font-family: var(--hand); font-size: 30px; line-height: 1.2; color: var(--ink); text-align: center; }
+
+.polaroid {
+  position: absolute; width: 160px; padding: 10px 10px 34px; border: 0; cursor: pointer;
+  background: #fffdf7; rotate: var(--tilt, 0deg);
+  box-shadow: 0 2px 0 #0000001a, 3px 6px 14px #3b2a1640;
+  transition: rotate 0.15s, scale 0.15s, box-shadow 0.15s;
+}
+.polaroid img { display: block; width: 140px; height: 175px; object-fit: cover; background: #ddd; }
+.polaroid:hover, .polaroid:focus-visible { rotate: 0deg; scale: 1.08; z-index: 5; box-shadow: 0 2px 0 #0000001a, 6px 14px 24px #3b2a1660; outline: none; }
+.polaroid:focus-visible { box-shadow: 0 0 0 5px var(--butter), 6px 14px 24px #3b2a1660; }
+.tape {
+  position: absolute; top: -12px; left: 50%; width: 70px; height: 24px; translate: -50% 0; rotate: -3deg;
+  background: #edc76aa6; box-shadow: 0 1px 0 #0000001a;
+}
+
+/* Close-up: a big photo card on a dimmed page. */
+.close-up {
+  position: absolute; inset: 0; z-index: 20; background: #2b2218d9;
+  display: flex; align-items: center; justify-content: center; gap: 26px;
+}
+.close-up[hidden] { display: none; }
+.close-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: 900px; flex: none; height: 610px; padding: 18px 22px 16px; background: #fffdf7; rotate: -1deg;
+  box-shadow: 0 -6px 0 var(--ink), 0 6px 0 var(--ink), -6px 0 0 var(--ink), 6px 0 0 var(--ink), 0 20px 0 #0006;
+}
+.close-top { width: 100%; display: flex; align-items: baseline; gap: 14px; padding-right: 56px; }
+.close-title { font-family: var(--pixel); font-size: 18px; color: var(--berry); }
+.close-count { font-family: var(--pixel); font-size: 14px; color: #2b221880; }
+.close-frame { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.close-photo { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.close-note { margin: 0; font-family: var(--hand); font-size: 38px; line-height: 1.1; color: var(--ink); text-align: center; }
+.close-shut {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; cursor: pointer;
+  background: var(--cream); color: var(--ink); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink);
+}
+.close-shut:hover { background: var(--butter); }
+.close-arrow {
+  flex: none; width: 70px; height: 110px; border: 0; cursor: pointer;
+  background: var(--cream); color: var(--ink); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 -5px 0 var(--ink), 0 5px 0 var(--ink), -5px 0 0 var(--ink), 5px 0 0 var(--ink), 0 10px 0 #0006;
+}
+/* A missing arrow keeps its space, so the card never moves. */
+.close-arrow.gone { visibility: hidden; }
+.close-arrow:hover { background: var(--butter); }
+.close-arrow:active { translate: 0 4px; }
+.close-arrow .px-icon { width: 34px; height: 34px; }
+/* The tape comes off once you pick the photo up. */
+.tape { transition: opacity 0.12s; }
+.polaroid:hover .tape, .polaroid:focus-visible .tape { opacity: 0; }

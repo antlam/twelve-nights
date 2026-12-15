@@ -1,0 +1,129 @@
+{
+  "family": {
+    "names": ["Holly", "Jasper", "Robin"],
+    "pet": "Waffles",
+    "signoff": "Love, the North Pole Elves"
+  },
+  "home": {
+    "title": "Twelve Nights of Christmas"
+  },
+  "days": {
+    "1": {
+      "title": "Make an elf"
+    },
+    "2": {
+      "title": "Snowball fight!"
+    },
+    "3": {
+      "title": "Build a snowman"
+    },
+    "4": {
+      "title": "Carrot catch"
+    },
+    "5": {
+      "title": "Gingerbread house"
+    },
+    "6": {
+      "title": "Jingle keys"
+    },
+    "7": {
+      "title": "Aurora lights"
+    },
+    "8": {
+      "title": "Dash to Santa's"
+    },
+    "9": {
+      "title": "Snowflake design!"
+    },
+    "10": {
+      "title": "Spelling bee"
+    },
+    "11": {
+      "title": "Photo scrapbook"
+    },
+    "12": {
+      "title": "Christmas cards pack!"
+    }
+  },
+  "snowmanLines": [
+    "Hey! Who put a carrot on my face? I love it!",
+    "I'm not cold. I'm just a little bit... COOL.",
+    "Do you want to hear a joke? Never mind, it's a bit cold.",
+    "What's my favourite snack? Ice Krispies!",
+    "I just did a dance. You didn't see it because I'm very slow.",
+    "My scarf is fancy. My buttons are fancy. I am FANCY.",
+    "Please don't turn up the heat. Thank you!"
+  ],
+  "reindeerNames": ["Sprinkles", "Biscuit", "Twinkle", "Pepper", "Cocoa", "Jingles", "Snowbelle"],
+  "reindeerCheers": [
+    "Great catching!",
+    "Your reindeer is SO full!",
+    "Carrot champion!",
+    "What a crunchy feast!"
+  ],
+  "photoNotes": {},
+  "roomMoments": {
+    "baking": "Flour everywhere!",
+    "snow-day": "The best kind of morning",
+    "tree-night": "Who put the star on this year?"
+  },
+  "spelling": {
+    "christmas": {
+      "easy": ["CANDY", "SANTA", "ANGEL", "COOKIE", "CANDLE", "MITTEN", "WREATH", "SNOWMAN", "PRESENT", "SLEIGH"],
+      "tricky": ["ICICLE", "CHIMNEY", "REINDEER", "STOCKING", "ORNAMENT", "SNOWFLAKE", "MISTLETOE", "NUTCRACKER", "GINGERBREAD", "FIREPLACE"]
+    },
+    "everyday": {
+      "easy": ["APPLE", "HOUSE", "PIZZA", "TRAIN", "ROBOT", "PENCIL", "RABBIT", "TURTLE", "ROCKET", "FLOWER"],
+      "tricky": ["CASTLE", "KNIGHT", "PENGUIN", "OCTOPUS", "RAINBOW", "BICYCLE", "ELEPHANT", "DINOSAUR", "UMBRELLA", "BUTTERFLY"]
+    },
+    "roundSize": 6,
+    "cheers": ["Great spelling!", "You got it!", "Super speller!", "Wow, well done!", "Perfect spelling!"],
+    "tryAgain": ["So close! Fill the empty boxes and check again.", "Nearly there! Try those boxes again.", "Good try! Fix the empty boxes and check again."],
+    "done": "You wrapped {n} presents! Super spelling!"
+  },
+  "holoCards": [
+    {
+      "name": "Frostwing",
+      "title": "Night Flyer",
+      "type": "Sky",
+      "hp": 120,
+      "moves": [
+        { "name": "Silent Swoop", "power": 85 },
+        { "name": "Feather Flurry", "power": 70 }
+      ],
+      "flavor": "Delivers the very last letters to the North Pole."
+    },
+    {
+      "name": "Captain Crumb",
+      "title": "Cookie Hero",
+      "type": "Snow",
+      "hp": 100,
+      "moves": [
+        { "name": "Gumdrop Toss", "power": 80 },
+        { "name": "Icing Slide", "power": 65 }
+      ],
+      "flavor": "Brave, bold and slightly burnt at the edges."
+    },
+    {
+      "name": "Jinglewhal",
+      "title": "Sea Singer",
+      "type": "Sea",
+      "hp": 130,
+      "moves": [
+        { "name": "Bell Splash", "power": 90 },
+        { "name": "Carol Wave", "power": 75 }
+      ],
+      "flavor": "You can hear it humming under the ice."
+    }
+  ],
+  "secretCard": {
+    "name": "Sir Cracks",
+    "title": "Royal Guard",
+    "type": "Star",
+    "moves": [
+      { "name": "Walnut Crunch", "power": 110 },
+      { "name": "Midnight March", "power": 120 }
+    ],
+    "flavor": "He has guarded the tree for a hundred years."
+  }
+}

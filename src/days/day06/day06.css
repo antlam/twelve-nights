@@ -1,0 +1,46 @@
+.day06 { display: flex; gap: 18px; padding: 10px; }
+.elf-stage { position: relative; flex: none; overflow: hidden; box-shadow: 0 0 0 6px var(--ink); }
+.elf-art { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+
+/* Click areas over each character */
+.elf-hit {
+  position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer;
+  outline: 4px dashed transparent; outline-offset: -2px;
+}
+.elf-hit:focus-visible { outline-color: #ffffffcc; }
+/* The caret over whoever is being dressed. */
+.elf-caret { position: absolute; image-rendering: pixelated; pointer-events: none; animation: elf-caret-bob 0.9s steps(2) infinite; }
+@keyframes elf-caret-bob { from { transform: translateY(0); } to { transform: translateY(13px); } }
+
+.day06-panel { width: 330px; flex: none; gap: 8px; padding: 14px 14px 16px; }
+.day06-panel .tool-row { gap: 4px; flex-wrap: nowrap; }
+.day06-panel .btn { min-height: 42px; font-size: 18px; padding: 4px 8px; }
+.day06-panel .btn.big { min-height: 54px; font-size: 22px; margin-top: auto; }
+.day06-panel .part-row { flex-wrap: wrap; }
+.part-row .btn { flex: 1 1 40%; min-height: 48px; }
+/* Four of us: small name buttons */
+.day06-panel .who-row .btn { font-size: 16px; padding: 4px 4px; min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Style choices: a crop of the character wearing each option */
+.style-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.style-row.three { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.style-row.three .style-btn { height: 64px; }
+.style-btn {
+  height: 70px; border: 0; background: #d7ebf6; cursor: pointer; padding: 6px; margin: 4px;
+  box-shadow: 0 0 0 4px var(--ink), inset 0 -5px 0 #0001;
+}
+.style-btn canvas { width: 100%; height: 100%; display: block; object-fit: contain; image-rendering: pixelated; }
+.style-btn[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--ink), 0 0 0 8px var(--butter); background: #c3e0f1; }
+.style-btn:hover { background: #c3e0f1; }
+.style-btn:focus-visible { outline: 4px solid var(--butter); outline-offset: 3px; }
+.day06-panel .swatch { width: 34px; height: 34px; margin: 4px; flex: none; }
+
+/* Editable names under the characters */
+.elf-name {
+  position: absolute; top: 580px; width: 196px; height: 44px;
+  font-family: var(--pixel); font-size: 22px; color: var(--ink); text-align: center;
+  background: transparent; border: 0; border-bottom: 4px dashed transparent; outline: none;
+  padding: 0 6px; cursor: text;
+}
+.elf-name:hover { border-bottom-color: #2b221855; }
+.elf-name:focus { background: #ffffffcc; border-bottom-color: var(--berry); }
